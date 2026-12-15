@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gridbot – Log In</title>
+<meta name="claude:search" content="A mobile login screen for Gridbot, a fleet-checking app. Shows a welcome heading, a robot mascot illustration, a Philippines +63 phone number field, a password field, a stay-logged-in checkbox, a Log In button and a Sign Up link.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{margin:0;min-height:100%;background:#f4f7ff;font-family:Inter,system-ui,sans-serif}
+.app{position:relative;max-width:420px;margin:0 auto;min-height:100vh;background:#f4f7ff;overflow:hidden;padding:0 19px 40px}
+.hero{position:absolute;left:0;top:0;width:100%;height:277px;background:
+ radial-gradient(circle,#c9d3f3 1.3px,transparent 1.6px) 0 0/29px 29px,
+ linear-gradient(180deg,#eef1fd,#eaeeff)}
+.hero svg{position:absolute;right:0;top:0;width:360px;height:277px;max-width:100%}
+.content{position:relative;padding-top:38px}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:29px;letter-spacing:-.5px;color:#12163a;margin:0}
+h1{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:37px;line-height:34px;letter-spacing:-1px;color:#12163a;margin:51px 0 0}
+.sub{margin:90px 0 0;width:165px;font-size:16.5px;line-height:21px;color:#6c7494;letter-spacing:-.2px}
+.field{position:relative;display:flex;align-items:center;background:#fff;border:1px solid #e3e8f8;border-radius:28px;height:55px;box-shadow:0 2px 6px rgba(80,100,180,.08)}
+.phone{margin-top:120px}
+.pw{margin-top:15px}
+.cc{display:flex;align-items:center;gap:9px;padding:0 13px 0 9px;height:34px;border-right:1px solid #e3e8f8;margin-right:11px}
+.flag{width:33px;height:33px;border-radius:50%;background:#eef1fa;display:flex;align-items:center;justify-content:center}
+.cc span{font-size:12px;letter-spacing:1.5px;color:#12163a;font-weight:500}
+.inp{flex:1;padding-left:0}
+.pw .inp{padding-left:13px}
+label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#6c7494;line-height:1}
+input[type=tel],input[type=password],input[type=text]{border:0;outline:0;background:transparent;width:100%;font:400 19px Inter,sans-serif;color:#12163a;padding:3px 0 0;margin-top:2px}
+input::placeholder{color:#b5bcd6}
+.eye{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;padding:4px;cursor:pointer;display:flex}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:19px}
+.chk{display:flex;align-items:center;gap:13px;font-size:16px;color:#3c4466;cursor:pointer}
+.chk input{display:none}
+.box{width:18px;height:18px;border-radius:5px;background:#2f5bea;display:flex;align-items:center;justify-content:center}
+.chk input:not(:checked)+.box{background:#fff;border:1.5px solid #b5bcd6}
+.chk input:not(:checked)+.box svg{display:none}
+.forgot{color:#2a4fd6;font-size:16px;text-decoration:none}
+.login{display:block;width:100%;height:51px;margin-top:40px;border:0;border-radius:26px;background:#2f5bea;color:#fff;font:800 18px "Plus Jakarta Sans",sans-serif;box-shadow:0 10px 22px rgba(47,91,234,.28);cursor:pointer}
+.signup{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:21px;font-size:15px;color:#3c4466}
+.pill{display:flex;align-items:center;gap:6px;background:#e6ecfc;color:#2a4fd6;font-weight:500;font-size:17px;padding:0 14px;height:37px;border-radius:20px;text-decoration:none}
+.gift{margin-top:22px;padding:16px 14px 18px;border-radius:20px;background:linear-gradient(160deg,#1b2150,#141a40);box-shadow:0 10px 22px rgba(20,26,64,.25)}
+.gift[hidden]{display:none}
+.gl{font:600 15px "Plus Jakarta Sans",sans-serif;color:#b4bbe0;letter-spacing:.3px;margin-bottom:14px}
+.boxes{display:flex;gap:7px}
+.boxes i{flex:1;aspect-ratio:1/1.28;border-radius:13px;background:#323a64;display:flex;align-items:center;justify-content:center;font:600 24px "Plus Jakarta Sans",sans-serif;font-style:normal;color:#e6e9ff}
+.login[disabled]{opacity:.5;cursor:not-allowed}
+.cooldown{margin-top:14px;text-align:center;font-size:14px;color:#6c7494}
+.cooldown[hidden]{display:none}
+.cooldown span{font-weight:700;color:#2f5bea;font-variant-numeric:tabular-nums}
+.overlay{position:fixed;inset:0;background:rgba(10,13,35,.55);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50}
+.overlay[hidden]{display:none}
+.modal{width:100%;max-width:340px;background:#fff;border-radius:22px;padding:24px 22px 20px;box-shadow:0 20px 50px rgba(20,26,64,.3)}
+.modal.wide{max-width:380px}
+.modal h3{margin:0 0 16px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:20px;color:#12163a}
+.modal label{display:block;font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#6c7494;margin:14px 0 6px}
+.modal label:first-of-type{margin-top:0}
+.modal input{width:100%;height:46px;border:1px solid #e3e8f8;border-radius:14px;padding:0 14px;font:400 16px Inter,sans-serif;color:#12163a;outline:0}
+.merr{margin-top:10px;font-size:13px;color:#d6334a}
+.merr[hidden]{display:none}
+.mbtn{width:100%;height:48px;margin-top:20px;border:0;border-radius:24px;background:#2f5bea;color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.mclose{width:100%;height:42px;margin-top:10px;border:0;background:none;color:#6c7494;font:500 15px Inter,sans-serif;cursor:pointer}
+.plabel{font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#6c7494;margin-bottom:10px}
+.plist{max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.pempty{font-size:14px;color:#9aa1c2;padding:10px 0}
+.pitem{display:flex;justify-content:space-between;align-items:center;background:#f4f7ff;border-radius:12px;padding:10px 12px;font-size:14px;color:#12163a}
+.pitem .pcode{font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:1px}
+.pitem .ptime{font-size:11px;color:#9aa1c2}
+</style>
+</head>
+<body>
+<div class="app">
+ <div class="hero">
+  <svg viewBox="0 0 360 277" xmlns="http://www.w3.org/2000/svg" id="bot" style="cursor:pointer">
+   <circle cx="280" cy="170" r="103" fill="#e9edfd" opacity=".6" stroke="#d3dbf6"/>
+   <circle cx="280" cy="170" r="72" fill="#dfe6fc" opacity=".7" stroke="#b9c6f1" stroke-dasharray="3 3"/>
+   <line x1="280" y1="115" x2="280" y2="132" stroke="#2f55e6" stroke-width="3"/>
+   <circle cx="280" cy="115" r="6" fill="#e8c978"/>
+   <rect x="228" y="170" width="13" height="38" rx="6.5" fill="#3a62ec" transform="rotate(18 234 190)"/>
+   <rect x="320" y="148" width="14" height="35" rx="7" fill="#3a62ec" transform="rotate(14 327 165)"/>
+   <ellipse cx="280" cy="222" rx="24" ry="5" fill="#8fd0ff" opacity=".6"/>
+   <rect x="243" y="130" width="73" height="83" rx="36" fill="#2f55e6"/>
+   <ellipse cx="262" cy="140" rx="12" ry="5" fill="#6f8ff5" opacity=".7" transform="rotate(-20 262 140)"/>
+   <rect x="268" y="211" width="24" height="5" rx="2.5" fill="#7cc5ff"/>
+   <rect x="252" y="145" width="57" height="35" rx="17.5" fill="#fff"/>
+   <rect x="256" y="149" width="49" height="27" rx="13.5" fill="#1a1d3a"/>
+   <path d="M264 158q5-6 9 0M287 158q5-6 9 0" stroke="#3fd0e8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M271 163q9 8 18 0" stroke="#3fd0e8" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <circle cx="260" cy="168" r="3.5" fill="#f08fb0" opacity=".8"/><circle cx="301" cy="168" r="3.5" fill="#f08fb0" opacity=".8"/>
+   <!-- small robots -->
+   <circle cx="326" cy="117" r="17" fill="#fff"/><circle cx="326" cy="119" r="11" fill="#6a45a6"/><rect x="318" y="114" width="16" height="10" rx="5" fill="#1a1d3a"/><rect x="321" y="106" width="10" height="5" rx="2.5" fill="#3b2a6e"/>
+   <circle cx="236" cy="153" r="17" fill="#fff"/><circle cx="236" cy="155" r="11" fill="#f0c52a"/><rect x="228" y="150" width="16" height="10" rx="5" fill="#1a1d3a"/><circle cx="236" cy="142" r="2" fill="#f0c52a"/>
+   <circle cx="317" cy="231" r="17" fill="#fff"/><circle cx="317" cy="233" r="11" fill="#f08a96"/><rect x="309" y="228" width="16" height="10" rx="5" fill="#1a1d3a"/><rect x="310" y="220" width="14" height="5" rx="2.5" fill="#3b3f5c"/>
+  </svg>
+ </div>
+ <div class="content">
+  <h2 class="logo">Gridbot</h2>
+  <p class="sub">Grab your Exclusive Gift Code!</p>
+
+  <div class="field phone">
+   <div class="cc">
+    <div class="flag"><svg width="31" height="31" viewBox="0 0 31 31"><defs><clipPath id="c"><circle cx="15.5" cy="15.5" r="15.5"/></clipPath></defs><g clip-path="url(#c)"><rect width="31" height="16" fill="#0038a8"/><rect y="15.5" width="31" height="16" fill="#ce1126"/><path d="M0 0L17 15.5L0 31z" fill="#fff"/><circle cx="5" cy="15.5" r="2.4" fill="#fcd116"/></g></svg></div>
+    <span>+63</span>
+   </div>
+   <div class="inp"><label for="ph">Phone number</label><input id="ph" type="tel" placeholder="Your number" inputmode="numeric"></div>
+  </div>
+
+  <div class="field pw">
+   <div class="inp"><label for="pw">Password</label><input id="pw" type="password" placeholder="Your password"></div>
+   <button class="eye" type="button" aria-label="Show password" id="eye">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6c7494" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+   </button>
+  </div>
+
+  <button class="login" type="button" id="gen">Generate</button>
+  <div class="cooldown" id="cooldown" hidden>Next code ready in <span id="cdtime">24:00:00</span></div>
+
+  <div class="gift" id="gift" hidden>
+   <div class="gl">GIFT CODE</div>
+   <div class="boxes" id="boxes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+ </div>
+</div>
+
+<div class="overlay" id="adminLoginOv" hidden>
+ <div class="modal">
+  <h3>Admin Login</h3>
+  <label>Username</label>
+  <input type="text" id="au" placeholder="Username">
+  <label>Password</label>
+  <input type="password" id="ap" placeholder="Password">
+  <div class="merr" id="aerr" hidden>Invalid username or password.</div>
+  <button class="mbtn" id="aloginbtn">Log In</button>
+  <button class="mclose" id="aclose">Cancel</button>
+ </div>
+</div>
+
+<div class="overlay" id="adminPanelOv" hidden>
+ <div class="modal wide">
+  <h3>Admin Panel</h3>
+  <div class="plabel">Generated gift codes</div>
+  <div class="plist" id="plist"><div class="pempty">No codes generated yet.</div></div>
+  <button class="mclose" id="pclose">Close</button>
+ </div>
+</div>
+
+<script>
+var pw=document.getElementById('pw');
+document.getElementById('eye').addEventListener('click',function(){pw.type=pw.type==='password'?'text':'password'});
+var COOLDOWN_MS=24*60*60*1000;
+var cdInterval=null;
+function getCooldowns(){try{var r=localStorage.getItem('gb_cooldowns');return r?JSON.parse(r):{}}catch(e){return{}}}
+function setCooldown(num,ts){try{var c=getCooldowns();c[num]=ts;localStorage.setItem('gb_cooldowns',JSON.stringify(c))}catch(e){}}
+function fmt(ms){
+ var s=Math.max(0,Math.floor(ms/1000));
+ var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+ return [h,m,sec].map(function(v){return String(v).padStart(2,'0')}).join(':');
+}
+function startCountdown(until){
+ var genBtn=document.getElementById('gen'),cd=document.getElementById('cooldown'),cdt=document.getElementById('cdtime');
+ genBtn.disabled=true;
+ cd.hidden=false;
+ clearInterval(cdInterval);
+ cdInterval=setInterval(function(){
+  var left=until-Date.now();
+  if(left<=0){
+   clearInterval(cdInterval);
+   cd.hidden=true;
+   genBtn.disabled=false;
+   return;
+  }
+  cdt.textContent=fmt(left);
+ },1000);
+ cdt.textContent=fmt(until-Date.now());
+}
+function checkExistingCooldown(){
+ var num=document.getElementById('ph').value.trim();
+ if(!num)return;
+ var c=getCooldowns();
+ if(c[num]&&c[num]>Date.now()){startCountdown(c[num])}
+ else{
+  clearInterval(cdInterval);
+  document.getElementById('cooldown').hidden=true;
+  document.getElementById('gen').disabled=false;
+ }
+}
+document.getElementById('ph').addEventListener('input',checkExistingCooldown);
+document.getElementById('gen').addEventListener('click',function(){
+ var num=document.getElementById('ph').value.trim();
+ if(!num){document.getElementById('ph').focus();return}
+ var c=getCooldowns();
+ if(c[num]&&c[num]>Date.now()){startCountdown(c[num]);return}
+ var code=String(Math.floor(Math.random()*1000000)).padStart(6,'0');
+ document.getElementById('gift').hidden=false;
+ document.querySelectorAll('#boxes i').forEach(function(b,i){b.textContent=code[i]});
+ try{location.hash='giftcode'}catch(e){}
+ var until=Date.now()+COOLDOWN_MS;
+ setCooldown(num,until);
+ startCountdown(until);
+ try{
+  var codes=[];
+  var raw=localStorage.getItem('gb_codes');
+  if(raw)codes=JSON.parse(raw);
+  codes.push({code:code,number:num,time:new Date().toLocaleString()});
+  localStorage.setItem('gb_codes',JSON.stringify(codes));
+ }catch(e){}
+});
+checkExistingCooldown();
+var botClicks=0,botTimer=null;
+document.getElementById('bot').addEventListener('click',function(){
+ botClicks++;
+ clearTimeout(botTimer);
+ botTimer=setTimeout(function(){botClicks=0},700);
+ if(botClicks>=3){
+  botClicks=0;
+  document.getElementById('au').value='';
+  document.getElementById('ap').value='';
+  document.getElementById('aerr').hidden=true;
+  document.getElementById('adminLoginOv').hidden=false;
+ }
+});
+document.getElementById('aclose').addEventListener('click',function(){document.getElementById('adminLoginOv').hidden=true});
+function renderPanel(){
+ var list=document.getElementById('plist'),codes=[];
+ try{var raw=localStorage.getItem('gb_codes');if(raw)codes=JSON.parse(raw)}catch(e){}
+ if(!codes.length){list.innerHTML='<div class="pempty">No codes generated yet.</div>';return}
+ list.innerHTML=codes.slice().reverse().map(function(c){
+  return '<div class="pitem"><span class="pcode">'+c.code+(c.number?' &middot; '+c.number:'')+'</span><span class="ptime">'+c.time+'</span></div>';
+ }).join('');
+}
+document.getElementById('aloginbtn').addEventListener('click',function(){
+ var u=document.getElementById('au').value.trim(),p=document.getElementById('ap').value;
+ if(u==='admin'&&p==='admin123'){
+  document.getElementById('adminLoginOv').hidden=true;
+  renderPanel();
+  document.getElementById('adminPanelOv').hidden=false;
+ }else{
+  document.getElementById('aerr').hidden=false;
+ }
+});
+document.getElementById('pclose').addEventListener('click',function(){document.getElementById('adminPanelOv').hidden=true});
+</script>
+</body>
+</html>
